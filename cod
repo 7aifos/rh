@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organograma - Cursinho AprovaAção</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo base para a página */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* cinza claro */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alinha ao topo */
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: auto; /* Permite rolagem horizontal se necessário */
+        }
+
+        /* Estrutura da árvore do organograma */
+        .tree {
+            display: inline-flex; /* Usa inline-flex para centralizar corretamente */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tree ul {
+            padding-top: 20px;
+            position: relative;
+            transition: all 0.5s;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Linhas conectoras */
+        .tree li {
+            float: left;
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+
+        /* Linha vertical acima do nó */
+        .tree li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            border-left: 2px solid #cbd5e1; /* cinza */
+            width: 0;
+            height: 20px;
+        }
+        
+        /* Linha horizontal que conecta os nós irmãos */
+        .tree li::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            border-top: 2px solid #cbd5e1; /* cinza */
+            width: 50%;
+            height: 20px;
+        }
+
+        /* Remove a linha horizontal do primeiro e último filho */
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+        .tree li:last-child::after {
+            border-radius: 0 5px 0 0;
+        }
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+        .tree li:only-child {
+            padding-top: 0;
+        }
+        .tree li:first-child::before, .tree li:last-child::before {
+            display: none;
+        }
+        .tree li:last-child::after {
+            border-right: 2px solid #cbd5e1;
+        }
+
+        /* Linha vertical que conecta o pai aos filhos */
+        .tree ul ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            border-left: 2px solid #cbd5e1;
+            width: 0;
+            height: 20px;
+        }
+
+        /* Estilo dos nós (caixas) */
+        .tree a {
+            border: 2px solid #e2e8f0; /* cinza mais claro */
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #1e293b; /* cinza escuro */
+            background-color: #ffffff;
+            font-size: 0.875rem; /* 14px */
+            font-weight: 600;
+            display: inline-block;
+            border-radius: 0.5rem; /* 8px */
+            transition: all 0.3s;
+            min-width: 160px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .tree a:hover, .tree a:hover+ul li a {
+            background: #f1f5f9; /* cinza hover */
+            color: #0f172a;
+            border-color: #94a3b8;
+        }
+
+        /* Cores específicas por nível */
+        .level-1 > a { background-color: #e0f2fe; border-color: #7dd3fc; } /* Azul claro */
+        .level-2 > a { background-color: #dcfce7; border-color: #86efac; } /* Verde claro */
+        .level-3 > a { background-color: #fef3c7; border-color: #fde047; } /* Amarelo claro */
+        
+    </style>
+</head>
+<body>
+
+    <div class="tree">
+        <ul>
+            <li class="level-1">
+                <a href="#">Direção Geral</a>
+                <ul>
+                    <li class="level-2">
+                        <a href="#">Coordenação Pedagógica</a>
+                        <ul>
+                            <li class="level-3"><a href="#">Corpo Docente</a></li>
+                            <li class="level-3"><a href="#">Orientação Psicopedagógica</a></li>
+                        </ul>
+                    </li>
+                    <li class="level-2">
+                        <a href="#">Coordenação Administrativa</a>
+                        <ul>
+                            <li class="level-3"><a href="#">Secretaria</a></li>
+                            <li class="level-3"><a href="#">Serviços Gerais</a></li>
+                        </ul>
+                    </li>
+                    <li class="level-2">
+                        <a href="#">Coordenação de<br>Desenvolvimento Institucional</a>
+                        <ul>
+                            <li class="level-3"><a href="#">Comunicação e Eventos</a></li>
+                            <li class="level-3"><a href="#">Captação de Recursos</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
